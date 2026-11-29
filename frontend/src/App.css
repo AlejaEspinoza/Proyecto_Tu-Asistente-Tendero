@@ -1,0 +1,334 @@
+
+/* Colores y estilos generales */
+:root {
+  font-family: Arial, sans-serif;
+  color: #3A2F2F;
+  background-color: #F7F3E9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Menú lateral */
+.sidebar {
+  width: 250px;
+  background-color: #A8C686;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  color: #3A2F2F;
+  font-size: 25px;
+}
+
+.sidebar-subtitle {
+  color: #6A4E42;
+  margin-top: 5px;
+  margin-bottom: 40px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar nav a {
+  text-decoration: none;
+  color: #3A2F2F;
+  padding: 13px 15px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background-color: #F7F3E9;
+  color: #6A4E42;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 30px;
+  color: #6A4E42;
+  font-size: 13px;
+}
+
+/* Contenido principal */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+  background-color: #F7F3E9;
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.top-header h1 {
+  font-size: 28px;
+  color: #3A2F2F;
+}
+
+.top-header p {
+  color: #6A4E42;
+  margin-top: 8px;
+}
+
+.user-profile {
+  background-color: white;
+  padding: 12px 20px;
+  border-radius: 20px;
+  color: #6A4E42;
+  font-weight: bold;
+}
+
+/* Bienvenida */
+.welcome-section {
+  background-color: #E88A47;
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+/* Tarjetas */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.dashboard-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 5px solid #A8C686;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-card h3 {
+  color: #6A4E42;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.dashboard-card p {
+  font-size: 28px;
+  font-weight: bold;
+  color: #E88A47;
+}
+
+/* Actividad reciente */
+.recent-section {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  min-height: 150px;
+}
+
+.recent-section h2 {
+  color: #3A2F2F;
+  margin-bottom: 15px;
+}
+
+.recent-section p {
+  color: #6A4E42;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 1000px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .top-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estilos generales de los módulos */
+
+.module-section {
+  width: 100%;
+  padding: 25px 0;
+}
+
+.module-section > h2 {
+  color: #3A2F2F;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.module-section > p {
+  color: #6A4E42;
+  margin-bottom: 25px;
+}
+
+.module-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 5px solid #A8C686;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.module-card h3 {
+  color: #6A4E42;
+  margin-bottom: 12px;
+}
+
+.module-card p {
+  color: #3A2F2F;
+  line-height: 1.6;
+}
+
+/* Formulario de inventario */
+.module-card form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.module-card input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #D8D0C4;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #3A2F2F;
+  background-color: #FDFCF9;
+}
+
+.module-card input:focus {
+  outline: none;
+  border-color: #A8C686;
+  box-shadow: 0 0 0 3px rgba(168, 198, 134, 0.2);
+}
+
+.module-card button {
+  background-color: #E88A47;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.module-card button:hover {
+  background-color: #D87532;
+}
+
+/* Tabla de inventario */
+.module-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.module-card th {
+  background-color: #A8C686;
+  color: #3A2F2F;
+  padding: 14px;
+}
+
+.module-card td {
+  padding: 14px;
+  border-bottom: 1px solid #E8E2D8;
+}
+
+.module-card tbody tr:hover {
+  background-color: #F7F3E9;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 650px) {
+  .module-card form {
+    grid-template-columns: 1fr;
+  }
+
+  .module-card {
+    overflow-x: auto;
+  }
+
+  .module-card table {
+    min-width: 500px;
+  }
+}
+
+/* Alertas de existencias bajas */
+.stock-alert {
+  background-color: #FFF1E8;
+  border-left: 5px solid #E88A47;
+  margin-bottom: 20px;
+}
+
+.stock-alert h3 {
+  color: #B85C24;
+  margin-bottom: 12px;
+}
+
+.stock-alert p {
+  color: #6A4E42;
+  padding: 5px 0;
+}
