@@ -226,6 +226,6 @@ El código fuente de Tu Asistente Tendero se encuentra disponible en el siguient
 
 https://github.com/AlejaEspinoza/Proyecto_Tu-Asistente-Tendero
 
-## Autora
+## Autor
 
-Proyecto académico desarrollado como parte del proceso de formación en Ingeniería de Software.
+Maria Alejandra Espinoza Serrato
