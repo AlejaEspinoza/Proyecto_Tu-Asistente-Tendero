@@ -6,13 +6,15 @@ from mysql.connector import Error
 load_dotenv()
 
 
+
 def obtener_conexion():
     try:
         conexion = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password=os.getenv("DB_PASSWORD"),
-            database="tu_asistente_tendero"
+            host=os.getenv("MYSQLHOST"),
+            port=int(os.getenv("MYSQLPORT", 3306)),
+            user=os.getenv("MYSQLUSER"),
+            password=os.getenv("MYSQLPASSWORD"),
+            database=os.getenv("MYSQLDATABASE")
         )
 
         if conexion.is_connected():
@@ -22,3 +24,4 @@ def obtener_conexion():
         print(f"Error al conectar con MySQL: {error}")
 
     return None
+
