@@ -1,3 +1,4 @@
+import os
 from backend.app.routes.productos import productos_bp
 from backend.app.routes.proveedores import proveedores_bp
 from backend.app.routes.ventas import ventas_bp
@@ -51,4 +52,8 @@ def estado():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    app.run(
+        host='0.0.0.0',
+        port=int(os.environ.get('PORT', 5000)),
+        debug=False
+    )
