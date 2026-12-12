@@ -102,7 +102,12 @@ def crear_venta():
     """
     datos = request.get_json()
 
-    if not datos or not datos.get('productos'):
+    if not isinstance(datos, dict):
+        return jsonify({"error": "Los datos deben enviarse en formato JSON"}), 400
+
+    productos = datos.get('productos')
+
+    if not isinstance(productos, list) or not productos:
         return jsonify({"error": "Debes agregar productos a la venta"}), 400
 
     # Datos del cliente

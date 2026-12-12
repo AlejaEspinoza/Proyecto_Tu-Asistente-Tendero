@@ -43,6 +43,7 @@ def listar_proveedores():
         conexion.close()
 
 
+
 # REGISTRAR UN PROVEEDOR
 @proveedores_bp.route('/api/proveedores', methods=['POST'])
 def crear_proveedor():
@@ -78,33 +79,59 @@ def crear_proveedor():
       201:
         description: Proveedor registrado correctamente
       400:
-        description: El nombre es obligatorio
+        description: Datos inválidos o faltantes
       500:
         description: Error al registrar el proveedor
     """
-    datos = request.get_json()
 
-    if not datos or not datos.get('nombre'):
-        return jsonify({"error": "El nombre del proveedor es obligatorio"}), 400
+    datos = request.get_json(silent=True)
+
+    if not isinstance(datos, dict):
+        return jsonify({
+            "error": "Se deben enviar los datos en formato JSON"
+        }), 400
+
+    nombre = datos.get('nombre')
+
+    if not isinstance(nombre, str) or not nombre.strip():
+        return jsonify({
+            "error": "El nombre del proveedor es obligatorio"
+        }), 400
+
+    telefono = datos.get('telefono')
+    correo = datos.get('correo')
+    direccion = datos.get('direccion')
+
+    if any(
+        valor is not None and not isinstance(valor, str)
+        for valor in [telefono, correo, direccion]
+    ):
+        return jsonify({
+            "error": "El teléfono, correo y dirección deben ser textos"
+        }), 400
 
     conexion = obtener_conexion()
 
     if conexion is None:
-        return jsonify({"error": "No se pudo conectar con la base de datos"}), 500
+        return jsonify({
+            "error": "No se pudo conectar con la base de datos"
+        }), 500
 
-    cursor = conexion.cursor()
+    cursor = None
 
     try:
+        cursor = conexion.cursor()
+
         sql = """
             INSERT INTO proveedores (nombre, telefono, correo, direccion)
             VALUES (%s, %s, %s, %s)
         """
 
         valores = (
-            datos.get('nombre'),
-            datos.get('telefono'),
-            datos.get('correo'),
-            datos.get('direccion')
+            nombre.strip(),
+            telefono.strip() if telefono else None,
+            correo.strip() if correo else None,
+            direccion.strip() if direccion else None
         )
 
         cursor.execute(sql, valores)
@@ -115,13 +142,18 @@ def crear_proveedor():
             "id_proveedor": cursor.lastrowid
         }), 201
 
-    except Exception as error:
+    except Exception:
         conexion.rollback()
-        return jsonify({"error": str(error)}), 500
+        return jsonify({
+            "error": "No fue posible registrar el proveedor. Verifica los datos enviados."
+        }), 500
 
     finally:
-        cursor.close()
+        if cursor:
+            cursor.close()
         conexion.close()
+
+
 
 
 # ACTUALIZAR UN PROVEEDOR
@@ -164,25 +196,51 @@ def actualizar_proveedor(id_proveedor):
       200:
         description: Proveedor actualizado correctamente
       400:
-        description: El nombre es obligatorio
+        description: Datos inválidos o faltantes
       404:
         description: Proveedor no encontrado
       500:
         description: Error al actualizar el proveedor
     """
-    datos = request.get_json()
 
-    if not datos or not datos.get('nombre'):
-        return jsonify({"error": "El nombre del proveedor es obligatorio"}), 400
+    datos = request.get_json(silent=True)
+
+    if not isinstance(datos, dict):
+        return jsonify({
+            "error": "Se deben enviar los datos en formato JSON"
+        }), 400
+
+    nombre = datos.get('nombre')
+
+    if not isinstance(nombre, str) or not nombre.strip():
+        return jsonify({
+            "error": "El nombre del proveedor es obligatorio"
+        }), 400
+
+    telefono = datos.get('telefono')
+    correo = datos.get('correo')
+    direccion = datos.get('direccion')
+
+    if any(
+        valor is not None and not isinstance(valor, str)
+        for valor in [telefono, correo, direccion]
+    ):
+        return jsonify({
+            "error": "El teléfono, correo y dirección deben ser textos"
+        }), 400
 
     conexion = obtener_conexion()
 
     if conexion is None:
-        return jsonify({"error": "No se pudo conectar con la base de datos"}), 500
+        return jsonify({
+            "error": "No se pudo conectar con la base de datos"
+        }), 500
 
-    cursor = conexion.cursor()
+    cursor = None
 
     try:
+        cursor = conexion.cursor()
+
         sql = """
             UPDATE proveedores
             SET nombre = %s, telefono = %s, correo = %s, direccion = %s
@@ -190,28 +248,38 @@ def actualizar_proveedor(id_proveedor):
         """
 
         valores = (
-            datos.get('nombre'),
-            datos.get('telefono'),
-            datos.get('correo'),
-            datos.get('direccion'),
+            nombre.strip(),
+            telefono.strip() if telefono else None,
+            correo.strip() if correo else None,
+            direccion.strip() if direccion else None,
             id_proveedor
         )
 
         cursor.execute(sql, valores)
-        conexion.commit()
 
         if cursor.rowcount == 0:
-            return jsonify({"error": "Proveedor no encontrado"}), 404
+            conexion.rollback()
+            return jsonify({
+                "error": "Proveedor no encontrado o sin cambios"
+            }), 404
 
-        return jsonify({"mensaje": "Proveedor actualizado correctamente"}), 200
+        conexion.commit()
 
-    except Exception as error:
+        return jsonify({
+            "mensaje": "Proveedor actualizado correctamente"
+        }), 200
+
+    except Exception:
         conexion.rollback()
-        return jsonify({"error": str(error)}), 500
+        return jsonify({
+            "error": "No fue posible actualizar el proveedor. Verifica los datos enviados."
+        }), 500
 
     finally:
-        cursor.close()
+        if cursor:
+            cursor.close()
         conexion.close()
+
 
 
 # ELIMINAR UN PROVEEDOR
