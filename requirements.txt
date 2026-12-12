@@ -1,1 +1,7 @@
--r backend/requirements.txt
+Flask
+flask-cors
+mysql-connector-python
+flasgger
+reportlab
+python-dotenv
+gunicorn
